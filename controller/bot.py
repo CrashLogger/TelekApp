@@ -1,5 +1,6 @@
 import os
 import discord
+import random
 from discord import app_commands
 from dotenv import load_dotenv
 from model.bot_db import get_random_response, get_combos, get_template, get_templates, get_overlay, get_overlays
@@ -10,6 +11,9 @@ import traceback
 load_dotenv()
 DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
 MY_GUILD = discord.Object(id=os.getenv("GUILD_ID"))
+
+# It keeps us away from lots of pain later
+file, filepath = None, None
 
 class TelekApp(discord.Client):
     # Suppress error on the User attribute being None since it fills up later
@@ -52,9 +56,73 @@ async def avatar(interaction: discord.Interaction, user: discord.User = None):
     # Si no se dice la foto de quien, se coge la de quien manda el comando
     user = user or interaction.user
     avatar_url = user.display_avatar.url
-    embed = discord.Embed(title=f"Fotite de: {user.display_name}", color=discord.Color.pink())
+    embed = discord.Embed(title=f"Fotite de: {user.display_name}", color = random.choice(misc.colors))
     embed.set_image(url=avatar_url)
     await interaction.followup.send(embed=embed)
+
+@bot.tree.command(name="quote", description="Esto cuenta como citación académica?")
+@app_commands.describe(
+    text="La burrada que se ha dicho",
+    user="Culpable",
+    hide_embeds="Ocultar las previews de links",
+)
+async def quote(
+    interaction: discord.Interaction,
+    text: str,
+    user: discord.User = None,
+    hide_embeds: bool = False,
+):
+    text = text[:2000]
+    user = user or interaction.user
+    await interaction.response.send_message(
+        embed=build_quote_embed(text[:2000], user),
+        suppress_embeds=hide_embeds,
+        allowed_mentions=discord.AllowedMentions(everyone=False, roles=True, users=True),
+    )
+
+# ============================================================================================================================================== #
+# Detectores de reacciones
+# ============================================================================================================================================== #
+
+@bot.event
+async def on_raw_reaction_add(payload: discord.RawReactionActionEvent):
+    if payload.user_id == bot.user.id:
+        return
+
+    # Comprobamos reacciones con emojis unicode (no la string :face_with_raised_eyebrow: de discord, por ejemplo)
+    # Si queremos usar un emoji custom hay que usar su ID, pero no sé como se consigue. 1053785389422358578 no es la de :dinero: pero al copiar :dinero: discord te da <:dinero:1053785389422358578>
+    # Esa string enetera tampoco es la respuesta correcta. No tengo ni idea
+    emoji_matches = (
+        str(payload.emoji) == misc.QUOTE_EMOJI
+
+        ## Esta es la parte que no entiendo :P
+        # if payload.emoji.is_unicode_emoji()
+        # else payload.emoji.id == QUOTE_EMOJI_ID
+    )
+    if not emoji_matches:
+        return
+
+    # Prevenir un bucle de citaciones (AUTOPLAGIO)
+    channel = bot.get_channel(payload.channel_id) or await bot.fetch_channel(payload.channel_id)
+    message = await channel.fetch_message(payload.message_id)
+    if message.author == bot.user:
+        return
+
+    embed = build_quote_embed(message.content, message.author)
+    await channel.send(embed=embed, suppress_embeds=False)
+
+# ============================================================================================================================================== #
+# Generadores de embeds
+# ============================================================================================================================================== #
+
+def build_quote_embed(text: str, user: discord.User) -> discord.Embed:
+    embed = discord.Embed(
+        description="## " + text,
+        color=random.choice(misc.colors),
+    )
+    embed.set_thumbnail(url=user.display_avatar.url)
+    embed.set_footer(text=f"-{user.display_name}")
+    return embed
 
 # ============================================================================================================================================== #
 # Overlays para imágenes
