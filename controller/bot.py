@@ -156,7 +156,6 @@ async def template_generic (interaction: discord.Interaction, template_command_n
 # QoL Básico
 # ============================================================================================================================================== #
 
-
 @bot.tree.command(name="links", description="La nueva forma epica de poner links, en lugar del trigger url")
 async def links(interaction: discord.Interaction):
     await interaction.response.send_message(f"# URLs:\nChange my settings at:\n{misc.URL}\nBugs? Improvements?:\n{misc.ISSUES}")
@@ -171,19 +170,6 @@ async def triggers(interaction: discord.Interaction):
     for trigger in triggers:
         triggerList=triggerList + f"- {trigger}\n"
     await interaction.response.send_message(f"## TelekApp version: {misc.VERSION}\nMy triggers are:\n```{triggerList}```")
-
-# ============================================================================================================================================== #
-# DEPRECATED
-# ============================================================================================================================================== #
-
-@bot.tree.command(name="templates", description="Forma epica de ver los templates para shitposts que tenemos")
-async def triggers(interaction: discord.Interaction):
-    templateData = get_templates()
-    templates = [template["templateCommand"] for template in templateData]
-    triggerList:str = ""
-    for template in templates:
-        triggerList=triggerList + f"- {template}\n"
-    await interaction.response.send_message(f"TelekApp version:{misc.VERSION}\nMy templates are:\n```{triggerList}```")
 
 # ============================================================================================================================================== #
 # Autoresponder
@@ -212,7 +198,6 @@ async def on_message(message):
 # ============================================================================================================================================== #
 # Autocompletes de templates y overlays. Supongo que habrá una mejor forma de hacer esto, pero por ahora, van dos funciones
 # ============================================================================================================================================== #
-
 
 async def template_autocomplete(interaction: discord.Interaction, current: str):
     # Sacamos todas las templates de la DB

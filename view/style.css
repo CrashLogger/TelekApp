@@ -19,6 +19,43 @@ body {
     flex-direction: column;
 }
 
+footer {
+  margin-top: auto;
+  padding: 16px 24px; /* the breathing room around the footer text */
+  text-align: center;
+}
+
+/* SEPARATOR */
+
+hr {
+    border: none;
+    height: 4px;
+    margin: 2rem auto;
+    width: 80%;
+    border-radius: 10px;
+    background: linear-gradient(to right,
+        transparent, #ff69b4, #ffd700, #ff1493, transparent);
+    position: relative;
+    overflow: visible;
+}
+
+/* a sparkle that glides along the line */
+hr::after {
+    content: "💖";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    font-size: 1.2rem;
+    transform: translate(-50%, -50%);
+    animation: sparkleSweep 5s linear infinite;
+    filter: drop-shadow(0 0 4px #ff42e9);
+}
+
+@keyframes sparkleSweep {
+    from { left: 0%; }
+    to   { left: 100%; }
+}
+
 /* HEADINGS */
 
 h1 {
@@ -73,6 +110,26 @@ input {
     transition: 0.2s ease;
 }
 
+textarea {
+    padding: 0.5rem;
+    border-radius: 12px;
+    border: 2px solid #ff69b4;
+    background: white;
+    margin: 0.3rem 0;
+    transition: 0.2s ease;
+}
+
+  .autoresponse-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .autoresponse-grid textarea {
+    resize: vertical;
+  }
+
 input:focus {
     outline: none;
     border-color: #ff1493;
@@ -110,6 +167,27 @@ button:hover {
     background: linear-gradient(to bottom, #444, #aa0000);
     border-color: #660000;
 }
+
+/* TAB BUTTONS */
+#tab-templates {
+    background: linear-gradient(to bottom, #ffffff, #97ffee);
+    border-color: #3bd1ff;
+    color: #0a0a0a;
+}
+
+#tab-overlays {
+    background: linear-gradient(to bottom, #ffffa8, #ccffb0);
+    border-color: #3f7641;
+    color: #0a0a0a;
+}
+
+/* BIDALI BOTOIA */
+#submit {
+    background: linear-gradient(to bottom, #dc51a0, #cb076c);
+    border-color: #550710;
+    color: #fafafa;
+}
+
 
 /* COMBOS LIST */
 

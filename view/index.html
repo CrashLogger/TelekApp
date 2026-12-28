@@ -33,19 +33,27 @@
     
     <div>
         <h2>Gure featureak</h2>
-        <button onclick="window.location.href='template.html'">Template orriak</button>
-        <button onclick="window.location.href='overlays.html'">Overlay orriak</button>
+        <button id ="tab-templates" onclick="window.location.href='template.html'">Template orriak</button>
+        <button id ="tab-overlays" onclick="window.location.href='overlays.html'">Overlay orriak</button>
     </div>
     
+    <hr>
 
     <form id="autoresponse-form">
+    <div class="autoresponse-grid">
         <label for="trigger">Mensajite:</label>
         <input type="text" id="trigger" name="trigger">
+
         <label for="autoresponse">Respueste:</label>
-        <input type="text" id="autoresponse" name="autoresponse">
-        <button type="submit">Bidali</button>
+        <textarea id="autoresponse" name="autoresponse" rows="3"></textarea>
+
+        <span></span>
+        <button id="submit" type="submit">Bidali</button>
+    </div>
     </form>
 
+    <br>
+    <hr>
 
     <div>
         <button id="friki">Soy un Friki</button>
@@ -68,6 +76,10 @@
 </div>
    
 </body>
+<footer>
+    <hr>
+    © 2026-2027 de putu telekotxil
+</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/core.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.9-1/md5.js"></script>
 <script>
